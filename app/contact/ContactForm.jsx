@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Reveal from "../(components)/Reveal.jsx";
 import contactInfo from "../utils/contactInfo.js";
@@ -25,6 +25,12 @@ export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [error, setError] = useState("");
+
+  // Pre-fill the subject when arriving from a blog post CTA (/contact?subject=...).
+  useEffect(() => {
+    const subject = new URLSearchParams(window.location.search).get("subject");
+    if (subject) setForm((f) => (f.subject ? f : { ...f, subject: subject.slice(0, 200) }));
+  }, []);
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const ready =

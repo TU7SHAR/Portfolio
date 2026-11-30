@@ -8,7 +8,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        base: "#08080b",
+        // NOTE: don't name a color "base" — it collides with the `text-base`
+        // font-size utility and turns that text near-black.
         "base-soft": "#0e0e13",
         violet: {
           400: "#a855f7",

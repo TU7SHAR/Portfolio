@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "../../(components)/JsonLd.jsx";
 import RichText from "../../(components)/RichText.jsx";
+import BlogContactCTA from "../../(components)/BlogContactCTA.jsx";
 import site from "../../utils/siteMetaData.js";
 import { pageMetadata, breadcrumbJsonLd } from "../../lib/seo.js";
 import { getPostBySlug, getRelatedPosts, formatDate } from "../../lib/posts.js";
@@ -235,6 +236,8 @@ export default async function BlogPost({ params }) {
               </ul>
             </section>
           )}
+
+          <BlogContactCTA title={post.title} />
 
           <section aria-label="About the author" className="card p-6 text-base leading-7">
             <p className="eyebrow mb-2">About the author</p>
